@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>In Loving Memory - Shawn Hroch</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background-color: #f4f1ea;
+      color: #2c2c2c;
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 32px 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      text-align: center;
+    }
+    .photo {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: block;
+      border: 4px solid #e8e2d5;
+    }
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #1f1f1f;
+    }
+    .dates {
+      font-size: 0.95rem;
+      color: #6e6a63;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+    .message {
+      text-align: left;
+      font-size: 1.05rem;
+      color: #3a3a3a;
+      margin-bottom: 32px;
+      white-space: pre-line;
+    }
+    .music-section {
+      border-top: 1px solid #ece8df;
+      padding-top: 24px;
+      text-align: left;
+    }
+    .music-heading {
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 18px;
+      color: #2c2c2c;
+    }
+    .track {
+      background: #f9f7f3;
+      border: 1px solid #e6e1d6;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .track-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+      color: #222;
+    }
+    audio {
+      width: 100%;
+      height: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="photo.jpeg" alt="Shawn Hroch" class="photo">
+
+    <h1>Shawn Hroch</h1>
+    <div class="dates">1985 – 2026</div>
+
+    <div class="message">The Legend of Shawn Hroch EP</div>
+
+    <div class="music-section">
+      <div class="music-heading">His Music</div>
+
+      <div class="track">
+        <div class="track-title">1. Let's Hroch</div>
+        <audio controls preload="metadata" src="song1.m4a"></audio>
+      </div>
+
+      <div class="track">
+        <div class="track-title">2. Shawnward Sword</div>
+        <audio controls preload="metadata" src="song2.m4a"></audio>
+      </div>
+
+      <div class="track">
+        <div class="track-title">3. The Gary Street Chronicles</div>
+        <audio controls preload="metadata" src="song3.m4a"></audio>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const players = document.querySelectorAll('audio');
+    players.forEach(player => {
+      player.addEventListener('play', () => {
+        players.forEach(other => {
+          if (other !== player) other.pause();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
